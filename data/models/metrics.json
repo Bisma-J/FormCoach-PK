@@ -1,0 +1,222 @@
+{
+  "model_name": "xgboost",
+  "n_train": 435,
+  "n_val": 140,
+  "n_test": 145,
+  "classifier": {
+    "precision": 0.996,
+    "recall": 0.989,
+    "f1": 0.992,
+    "report": {
+      "chest_depth": {
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.96,
+        "support": 13.0
+      },
+      "chest_drop": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 11.0
+      },
+      "clean": {
+        "precision": 0.9705882352941176,
+        "recall": 1.0,
+        "f1-score": 0.9850746268656716,
+        "support": 33.0
+      },
+      "hip_sag": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 24.0
+      },
+      "incomplete_lockout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 26.0
+      },
+      "knee_cave": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 17.0
+      },
+      "shallow_squat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      },
+      "accuracy": 0.993103448275862,
+      "macro avg": {
+        "precision": 0.9957983193277311,
+        "recall": 0.989010989010989,
+        "f1-score": 0.9921535181236674,
+        "support": 145.0
+      },
+      "weighted avg": {
+        "precision": 0.9933062880324544,
+        "recall": 0.993103448275862,
+        "f1-score": 0.9930169840452908,
+        "support": 145.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ]
+    ],
+    "labels": [
+      "clean",
+      "shallow_squat",
+      "knee_cave",
+      "chest_drop",
+      "hip_sag",
+      "incomplete_lockout",
+      "chest_depth"
+    ]
+  },
+  "rules": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13
+      ]
+    ]
+  },
+  "test_label_counts": {
+    "hip_sag": 24,
+    "incomplete_lockout": 26,
+    "shallow_squat": 21,
+    "chest_depth": 13,
+    "clean": 33,
+    "chest_drop": 11,
+    "knee_cave": 17
+  },
+  "note": "Held-out synthetic reps with angle noise. Public video extraction can replace this set later."
+}
