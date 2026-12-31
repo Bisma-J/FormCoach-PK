@@ -271,7 +271,7 @@ retrieval.py, tools.py      vision/rules.py
 
 The runnable application source is kept on the developer computer and is not published in this public repository.
 
-A local demo uses Python 3.12, Chrome or Edge, a webcam, and a microphone. After the private source is present on that computer, the app is started with the local server and opened at [http://127.0.0.1:8000](http://127.0.0.1:8000).
+A local demo uses Python 3.12, Chrome or Edge, a webcam, and a microphone. After the private source is present on that computer, the app is started with the local server and opened at https://formcoach-pk-production.up.railway.app/.
 
 ---
 
