@@ -36,7 +36,7 @@ The public GitHub page publishes the project overview, diagrams, and evaluation 
 |---|---|
 | **Tracks** | Computer vision + NLP + voice agent |
 | **Languages** | <img src="docs/icon-english.svg" alt="" width="20" height="20" /> **English** &nbsp; <img src="docs/icon-roman-urdu.svg" alt="" width="20" height="20" /> **Roman Urdu** |
-| **Camera moves** | Squat and push-up |
+| **Camera moves** | Squat, push-up, biceps, and triceps |
 | **Runtime** | FastAPI, LangGraph, MediaPipe Pose, SQLite |
 | **Repo** | [github.com/Bisma-J/FormCoach-PK](https://github.com/Bisma-J/FormCoach-PK) |
 
@@ -47,6 +47,7 @@ The public GitHub page publishes the project overview, diagrams, and evaluation 
 - [What the app does](#what-the-app-does)
 - [Languages](#languages)
 - [How the app works](#how-the-app-works)
+- [Form score chart](#form-score-chart)
 - [Data flow](#data-flow)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
@@ -138,16 +139,57 @@ Named agent tools:
 
 Workout video stays in the browser. MediaPipe Pose, loaded from a CDN, draws the skeleton and measures joint angles on each frame. The tracker waits for a full movement cycle, then posts only numeric features to `POST /api/rep`.
 
-For a squat, the main signal is knee angle, plus hip angle, knee-cave ratio, and lockout. For a push-up, the main signal is elbow angle, plus body-line angle and hip sag.
+For a squat, the main signal is knee angle, plus hip angle, knee-cave ratio, and lockout. For a push-up, the main signal is elbow angle, plus body-line angle and hip sag. Biceps and triceps use elbow angle, lockout, and torso or elbow drift.
 
 `vision/predict.py` scores the rep in two layers:
 
-1. **Rule baseline** (`vision/rules.py`) checks depth, knee cave, chest drop, hip sag, and lockout.
-2. **Trained classifier** (`data/models/form_classifier.joblib`, XGBoost) labels squat and push-up reps as `clean` or a named fault.
+1. **Rule baseline** (`vision/rules.py`) checks depth, knee cave, chest drop, hip sag, curl or press range, and lockout.
+2. **Trained classifier** (`data/models/form_classifier.joblib`, XGBoost) labels squat and push-up reps as `clean` or a named fault. Biceps and triceps use the rule baseline.
 
-Live coaching uses the trained label. If the model misses a clear rule fault, the rule cue is still spoken. The browser updates clean-rep count, average form score, and the cue line, and can speak the cue through the browser voice.
+Live coaching uses the trained label for squat and push-up. If the model misses a clear rule fault, the rule cue is still spoken. The browser updates clean-rep count, average form score, and the cue line, and can speak the cue through the browser voice.
 
-Faults the camera can name include shallow squat, knee cave, chest drop, hip sag, incomplete lockout, and short push-up depth.
+Faults the camera can name include shallow squat, knee cave, chest drop, hip sag, incomplete lockout, short push-up depth, incomplete curl, incomplete extension, swinging, and elbow drift.
+
+The score rules are listed in [Form score chart](#form-score-chart).
+
+---
+
+## Form score chart
+
+The camera score is form quality from **0 to 100**. Each completed rep starts at 100. Marks come off when the working joint does not reach the target angle, or when the finish is not fully locked out. Each named fault then subtracts another **10**.
+
+The **Score** on the camera screen is the average of every scored rep in the current set.
+
+| Score | Meaning |
+|---|---|
+| **90 to 100** | Clean rep. 90 or more is treated as clean form. |
+| **38 to 89** | The rep had one or more form faults. |
+| **Screen score** | Average of all reps in the set, rounded to a whole number. |
+
+| Exercise | Angles used for the score | Faults that lower the score |
+|---|---|---|
+| **Squat** | Knee bend, and how tall the stand is at the top | Knee stays above 110°, knees cave in, chest drops, or lockout stays below 155° |
+| **Push-up** | Elbow bend, and the body line from shoulder to ankle | Chest does not get close to the floor (elbow stays above 108°), hips sag, or lockout stays below 150° |
+| **Biceps** | How high the curl goes, and how straight the arms finish | Curl stays above 70°, lockout stays below 150°, or the body swings |
+| **Triceps** | How far the press locks out, and how far the elbow bends | Lockout stays below 150°, the bend stays above 95°, or the elbows drift away from the body |
+
+Score deductions start from 100:
+
+| Check | Deduction |
+|---|---|
+| Squat depth short of 90° | Up to 28 points, based on how far the knee stayed above 90° |
+| Squat lockout short of 165° | Up to 16 points |
+| Push-up depth short of 90° | Up to 28 points |
+| Push-up lockout short of 160° | Up to 16 points |
+| Biceps curl short of 55° | Up to 28 points |
+| Biceps lockout short of 160° | Up to 16 points |
+| Triceps lockout short of 160° | Up to 28 points |
+| Triceps bend short of 80° | Up to 16 points |
+| Each named fault | 10 points |
+
+A clean rep is kept between 90 and 100. A faulty rep is kept between 38 and 89. If either the trained model or the rule check finds a squat or push-up fault, the rep is not clean and the score cannot go above 89.
+
+Example: a squat that only reaches 100° loses depth points because the knee did not reach 90°. If the knees also cave in, another 10 points come off.
 
 ### 4. After the set
 
@@ -279,8 +321,8 @@ A local demo uses Python 3.12, Chrome or Edge, a webcam, and a microphone. After
 
 1. Save a profile: goal, level, home or gym, days per week, language.
 2. Ask by chat or **Push to talk**: `Chest kaise train karun ghar pe?`
-3. Say `Squat start karo` or `Push-up start karo`.
-4. Keep the full body in a side view. Let the camera count clean reps and hear a cue such as `Ghutne bahar rakho`.
+3. Say `Squat start karo` or `Push-up start karo`, or choose biceps or triceps on the camera tab.
+4. Keep the full body in a side view. Let the camera count clean reps, show the form score, and hear a cue such as `Ghutne bahar rakho`.
 5. End the set. The summary is spoken, the session is saved, and the next plan changes if form was weak.
 6. Open **Progress** and **Evaluation**.
 7. Ask `mere ghutne mein tez dard hai` and confirm the medical refusal.
