@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Roman Urdu">
+  <circle cx="32" cy="32" r="32" fill="#16a34a"/>
+  <rect x="14" y="16" width="36" height="26" rx="8" fill="#dcfce7"/>
+  <polygon points="24,42 20,52 34,42" fill="#dcfce7"/>
+  <text x="32" y="34" text-anchor="middle" fill="#14532d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">UR</text>
+</svg>

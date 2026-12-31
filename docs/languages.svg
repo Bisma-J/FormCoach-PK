@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" role="img" aria-labelledby="title desc">
+  <title id="title">Supported languages</title>
+  <desc id="desc">FormCoach PK understands English and Roman Urdu in chat, voice, plans, and spoken cues.</desc>
+  <rect width="1100" height="250" rx="24" fill="#10140f"/>
+
+  <g transform="translate(28,28)">
+    <rect width="508" height="194" rx="20" fill="#173056" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="62" cy="70" r="32" fill="#3b82f6"/>
+    <text x="62" y="78" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">EN</text>
+    <text x="112" y="62" fill="#dbeafe" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">LANGUAGE 01</text>
+    <text x="112" y="92" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800">English</text>
+    <text x="32" y="138" fill="#bfdbfe" font-family="Segoe UI, Arial, sans-serif" font-size="16">Chat, voice commands, plans, and form cues.</text>
+    <text x="32" y="166" fill="#93c5fd" font-family="Segoe UI, Consolas, monospace" font-size="15">How do I train shoulders at the gym?</text>
+  </g>
+
+  <g transform="translate(564,28)">
+    <rect width="508" height="194" rx="20" fill="#12351f" stroke="#4ade80" stroke-width="2"/>
+    <circle cx="62" cy="70" r="32" fill="#16a34a"/>
+    <text x="62" y="78" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">UR</text>
+    <text x="112" y="62" fill="#bbf7d0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">LANGUAGE 02</text>
+    <text x="112" y="92" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800">Roman Urdu</text>
+    <text x="32" y="138" fill="#bbf7d0" font-family="Segoe UI, Arial, sans-serif" font-size="16">Same coach loop, written in Latin letters.</text>
+    <text x="32" y="166" fill="#86efac" font-family="Segoe UI, Consolas, monospace" font-size="15">Chest kaise train karun ghar pe?</text>
+  </g>
+</svg>

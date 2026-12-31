@@ -1,17 +1,39 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="FormCoach PK banner: voice, vision, and agent coaching in English and Roman Urdu" width="100%" />
+</p>
+
 # FormCoach PK
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/FastAPI-backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/LangGraph-agent-1C3C3C?style=for-the-badge" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/MediaPipe-pose-FF6F00?style=for-the-badge" alt="MediaPipe Pose" />
+  <img src="https://img.shields.io/badge/XGBoost-form%20model-EC4E20?style=for-the-badge" alt="XGBoost" />
+</p>
+
+<p align="center">
+  <img src="docs/icon-english.svg" alt="English language icon" width="36" height="36" />
+  <img src="https://img.shields.io/badge/English-chat%20%7C%20voice%20%7C%20cues-3B82F6?style=for-the-badge" alt="English" />
+  &nbsp;&nbsp;
+  <img src="docs/icon-roman-urdu.svg" alt="Roman Urdu language icon" width="36" height="36" />
+  <img src="https://img.shields.io/badge/Roman%20Urdu-chat%20%7C%20voice%20%7C%20cues-16A34A?style=for-the-badge" alt="Roman Urdu" />
+</p>
 
 **Voice, vision, and agent coaching for muscle training.**
 
 FormCoach PK is a hands-free training coach for home and gym sessions. The user speaks or types in English or Roman Urdu. A LangGraph agent builds a muscle plan from original training notes. The camera watches squat and push-up form, counts clean reps, and the voice coach speaks a short cue when form breaks. After the set, the same agent updates the next workout from the form result.
 
-**Speak → Plan → Watch → Coach by voice → Update the next session**
+<p align="center">
+  <img src="docs/pipeline.svg" alt="Coaching loop: speak, plan, watch, coach, update, repeat" width="100%" />
+</p>
 
 This is a training assistant for general exercise guidance. Sharp pain, swelling, dizziness, chest pain, or numbness is treated as a medical question: the coach stops the training advice and asks the user to see a doctor or physiotherapist.
 
 | | |
 |---|---|
 | **Tracks** | Computer vision + NLP + voice agent |
-| **Languages** | English and Roman Urdu |
+| **Languages** | <img src="docs/icon-english.svg" alt="" width="20" height="20" /> **English** &nbsp; <img src="docs/icon-roman-urdu.svg" alt="" width="20" height="20" /> **Roman Urdu** |
 | **Camera moves** | Squat and push-up |
 | **Runtime** | FastAPI, LangGraph, MediaPipe Pose, SQLite |
 | **Repo** | [github.com/Bisma-J/FormCoach-PK](https://github.com/Bisma-J/FormCoach-PK) |
@@ -21,6 +43,7 @@ This is a training assistant for general exercise guidance. Sharp pain, swelling
 ## Table of contents
 
 - [What the app does](#what-the-app-does)
+- [Languages](#languages)
 - [How the app works](#how-the-app-works)
 - [Data flow](#data-flow)
 - [Architecture](#architecture)
@@ -45,6 +68,23 @@ This is a training assistant for general exercise guidance. Sharp pain, swelling
 6. **Safety.** Injury and diagnosis questions are refused. The microphone opens only when **Push to talk** is pressed.
 
 The academic version 1 demo covers the full loop for one trainee. Product packaging is described in [PRODUCT.md](PRODUCT.md).
+
+---
+
+## Languages
+
+FormCoach PK is bilingual. The same agent, plans, camera cues, and safety replies work in both languages.
+
+<p align="center">
+  <img src="docs/languages.svg" alt="English and Roman Urdu language cards with icons" width="100%" />
+</p>
+
+| Icon | Language | Example | Where it is used |
+|---|---|---|---|
+| <img src="docs/icon-english.svg" alt="English icon" width="32" height="32" /> | **English** | `How do I train shoulders at the gym?` | Chat, push to talk, workout plans, live cues, session summary |
+| <img src="docs/icon-roman-urdu.svg" alt="Roman Urdu icon" width="32" height="32" /> | **Roman Urdu** | `Chest kaise train karun ghar pe?` | Chat, push to talk, workout plans, live cues, session summary |
+
+The profile language setting chooses the default reply language. A typed or spoken message can still switch the turn: Roman Urdu hints such as `kaise`, `karun`, and `ghar` select Roman Urdu, and English questions stay in English.
 
 ---
 
@@ -139,6 +179,17 @@ flowchart TD
     Finish --> Memory["SQLite history"]
     Memory --> Update["Update next workout"]
     Update --> UI
+
+    classDef user fill:#c6f25a,stroke:#14200c,color:#14200c
+    classDef app fill:#4fd1c5,stroke:#06241f,color:#06241f
+    classDef server fill:#60a5fa,stroke:#08203f,color:#08203f
+    classDef vision fill:#f6c453,stroke:#3a2a05,color:#3a2a05
+    classDef memory fill:#c084fc,stroke:#2e1065,color:#ffffff
+    class User,User2 user
+    class UI,Cue app
+    class API,NLP,Graph,Retrieve,Plan server
+    class Pose,Angles,Score vision
+    class Finish,Memory,Update memory
 ```
 
 Camera and microphone data stay on the device except for recognized text and pose features. The server stores scores and summaries.
@@ -169,6 +220,13 @@ flowchart LR
     Agent --> DB
     Vision --> DB
     Routes --> VoiceOut
+
+    classDef client fill:#c6f25a,stroke:#14200c,color:#14200c
+    classDef server fill:#60a5fa,stroke:#08203f,color:#08203f
+    classDef store fill:#c084fc,stroke:#2e1065,color:#ffffff
+    class Chat,Cam,VoiceOut client
+    class Routes,Agent,Vision server
+    class DB,KB store
 ```
 
 ---
@@ -282,7 +340,7 @@ Muscle_Coach_Agent/
 ├── evaluation/            NLP, retrieval, vision, and loop metrics
 ├── static/                Web demo
 ├── data/models/           Trained form classifier and metrics
-├── docs/DATA_FLOW.md      Full data-flow diagrams
+├── docs/                  Data-flow diagrams and README graphics
 ├── test_agent.py          Agent and API tests
 ├── EVALUATION.md          Latest evaluation write-up
 ├── PRODUCT.md             Product scope
