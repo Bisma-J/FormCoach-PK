@@ -48,6 +48,7 @@ The public GitHub page publishes the project overview, diagrams, and evaluation 
 - [Languages](#languages)
 - [How the app works](#how-the-app-works)
 - [Form score chart](#form-score-chart)
+- [No clean rep example](#no-clean-rep-example)
 - [Data flow](#data-flow)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
@@ -190,6 +191,22 @@ Score deductions start from 100:
 A clean rep is kept between 90 and 100. A faulty rep is kept between 38 and 89. If either the trained model or the rule check finds a squat or push-up fault, the rep is not clean and the score cannot go above 89.
 
 Example: a squat that only reaches 100° loses depth points because the knee did not reach 90°. If the knees also cave in, another 10 points come off.
+
+### No clean rep example
+
+This phone screenshot is a squat set with **no clean reps**. The camera counted 3 total reps, but clean reps stayed at 0. The average score is 74 / 100, and the last rep scored 71. Both scores are below 90, so none of the reps were clean. The cue **Knees out** means the knees caved in, which is a form fault.
+
+<p align="center">
+  <img src="docs/camera-no-clean-reps.jpg" alt="FormCoach PK camera screen showing 0 clean reps, 3 total reps, score 74, and the cue Knees out" width="280" />
+</p>
+
+| Screen value | What it shows |
+|---|---|
+| Clean reps: **0** | No rep reached clean form |
+| Total: **3** | Three squat reps were counted |
+| Score: **74** | Average form score for the set |
+| Last rep: **71** | The last squat also stayed below 90 |
+| Cue: **Knees out** | The coach asked the user to push the knees out |
 
 ### 4. After the set
 
