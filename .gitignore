@@ -3,3 +3,17 @@ __pycache__/
 .pytest_cache/
 data/formcoach.db
 data/eval_report.json
+
+# Application source stays on this computer and is not published.
+*.py
+static/
+vision/
+evaluation/
+knowledge/
+data/models/
+requirements.txt
+Procfile
+railway.json
+render.yaml
+start.bat
+.python-version

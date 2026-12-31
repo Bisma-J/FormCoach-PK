@@ -30,6 +30,8 @@ FormCoach PK is a hands-free training coach for home and gym sessions. The user 
 
 This is a training assistant for general exercise guidance. Sharp pain, swelling, dizziness, chest pain, or numbness is treated as a medical question: the coach stops the training advice and asks the user to see a doctor or physiotherapist.
 
+The public GitHub page publishes the project overview, diagrams, and evaluation notes. Application source files stay on the developer computer.
+
 | | |
 |---|---|
 | **Tracks** | Computer vision + NLP + voice agent |
@@ -267,26 +269,9 @@ retrieval.py, tools.py      vision/rules.py
 
 ## Quick start
 
-**Requirements:** Python 3.12, Chrome or Edge, a webcam, and a microphone for the voice demo.
+The runnable application source is kept on the developer computer and is not published in this public repository.
 
-```powershell
-cd "D:\AI Bootcamp 19\Muscle_Coach_Agent"
-python -m pip install -r requirements.txt
-python -m vision.train
-python -m evaluation.run_eval
-python -m pytest test_agent.py -q
-python -m uvicorn app:app --reload
-```
-
-On Windows you can also double-click `start.bat`.
-
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The chat, plan, and camera run through this server. Opening `static/index.html` as a file skips the API.
-
-The camera needs permission. The pose model loads from a CDN on first use, so keep internet on for that first load. Workout video is processed in the browser.
-
-### Phone on the same Wi-Fi
-
-Start the server with `start.bat`, then open `http://YOUR-PC-IP:8000` in Chrome on the phone. Camera and microphone permission still apply.
+A local demo uses Python 3.12, Chrome or Edge, a webcam, and a microphone. After the private source is present on that computer, the app is started with the local server and opened at [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ---
 
@@ -325,33 +310,25 @@ Spoken command lists: [PHRASES.md](PHRASES.md) and [knowledge/phrases.json](know
 
 ## Project layout
 
+The public repository contains the project write-up and diagrams:
+
 ```text
-Muscle_Coach_Agent/
-├── app.py                 FastAPI routes
-├── agent.py               Public agent API used by the server and tests
-├── graph.py               LangGraph coaching workflow
-├── nlp.py                 Language, spelling, and intent
-├── retrieval.py           Hybrid retrieval with citations
-├── tools.py               Plan, cue, history, and safety tools
-├── db.py                  SQLite storage
-├── schedule.py            Week schedule and reminders
-├── knowledge/             Training notes, muscles, spoken phrases
-├── vision/                Features, rules, training, live scoring
-├── evaluation/            NLP, retrieval, vision, and loop metrics
-├── static/                Web demo
-├── data/models/           Trained form classifier and metrics
+FormCoach-PK/
+├── README.md              Project overview, mechanism, and setup notes
 ├── docs/                  Data-flow diagrams and README graphics
-├── test_agent.py          Agent and API tests
 ├── EVALUATION.md          Latest evaluation write-up
 ├── PRODUCT.md             Product scope
-└── PROPOSAL.md            Project proposal
+├── PROPOSAL.md            Project proposal
+└── PHRASES.md             English and Roman Urdu command list
 ```
+
+Application source, the web demo, training notes, and the form model stay in the local project folder.
 
 ---
 
 ## Evaluation
 
-`python -m evaluation.run_eval` writes [EVALUATION.md](EVALUATION.md) and `data/eval_report.json`. The Evaluation tab in the app can run the same suite.
+The evaluation suite writes [EVALUATION.md](EVALUATION.md). The Evaluation tab in the local app can run the same checks.
 
 Latest recorded results:
 
@@ -373,21 +350,9 @@ The form set is labeled synthetic reps with angle noise. Public video extraction
 
 ## Deploy
 
-The repo includes configs for Railway (`railway.json`, `Procfile`) and Render (`render.yaml`). Both start the app with:
+Public hosting needs the private application source on the deploy machine. This GitHub repository publishes the project overview. The runnable FastAPI app, pose demo, and form model stay in the local project folder.
 
-```text
-uvicorn app:app --host 0.0.0.0 --port $PORT
-```
-
-Python 3.12 is pinned in `.python-version`.
-
-**Railway:** connect this GitHub repo and deploy. The health check path is `/api/health`.
-
-**Render:** New Web Service → connect the repo → Free plan. Build command: `pip install -r requirements.txt`. Start command: `uvicorn app:app --host 0.0.0.0 --port $PORT`.
-
-The first visit after sleep can take about a minute on a free host. Profiles use SQLite on the server disk, so they can reset when a free app sleeps or redeploys. That is enough for a short demo.
-
-Camera form still needs a webcam. Voice works best in Chrome or Edge. The pose model still loads from a CDN on first camera use.
+Camera form still needs a webcam. Voice works best in Chrome or Edge. The pose model loads from a CDN on first camera use.
 
 ---
 
